@@ -13,7 +13,7 @@
   >
     <div class="screen-share-content">
       <div class="screen-section">
-        <span class="section-title">{{ t('Screen') }}</span>
+        <span class="section-title">{{ t('LiveScenePanel.Screen') }}</span>
         <ul class="screen-list">
           <ScreenWindowPreviewer
             v-for="item in screenList"
@@ -25,7 +25,7 @@
         </ul>
       </div>
       <div class="window-section">
-        <span class="section-title">{{ t('Window') }}</span>
+        <span class="section-title">{{ t('LiveScenePanel.Window') }}</span>
         <ul class="window-list">
           <ScreenWindowPreviewer
             v-for="item in windowList"
@@ -72,14 +72,14 @@ const APP_WINDOW_TITLE_PREFIXES = STABLE_TITLE_WINDOW_TYPES.map(
 );
 
 const title = computed(() => {
-  return props.mediaSource ? t('Update Screen Share') : t('Add Screen Share');
+  return props.mediaSource ? t('LiveScenePanel.Update Screen Share') : t('LiveScenePanel.Add Screen Share');
 });
 
 const confirmText = computed(() => {
-  return props.mediaSource ? t('Update Screen Share') : t('Add Screen Share');
+  return props.mediaSource ? t('LiveScenePanel.Update Screen Share') : t('LiveScenePanel.Add Screen Share');
 });
 
-const cancelText = t('Cancel');
+const cancelText = t('LiveScenePanel.Cancel');
 
 const onSelect = (item: TRTCScreenCaptureSourceInfo) => {
   selected.value = item;

@@ -78,7 +78,7 @@ const actions = computed(() => {
 
   if (!isDisableSendMessage) {
     tempActions.push({
-      label: t('Mute'),
+      label: t('LiveAudienceList.Mute'),
       action: 'disableSendMessage',
       actionFn: () => disableSendMessage({ userId: props.userId, isDisable: true }),
     });
@@ -86,7 +86,7 @@ const actions = computed(() => {
 
   if (isDisableSendMessage) {
     tempActions.push({
-      label: t('Unmute'),
+      label: t('LiveAudienceList.Unmute'),
       action: 'disableSendMessage',
       actionFn: () => disableSendMessage({ userId: props.userId, isDisable: false }),
     });
@@ -94,14 +94,14 @@ const actions = computed(() => {
 
   if (isInCoGuest) {
     tempActions.push({
-      label: t('Kick out'),
+      label: t('LiveAudienceList.Kick out'),
       action: 'disconnect',
       actionFn: () => kickUserOutOfSeat({ userId: props.userId }),
     });
   }
 
   tempActions.push({
-    label: t('Kick out of room'),
+    label: t('LiveAudienceList.Kick out of room'),
     action: 'kickUserOutOfRoom',
     actionFn: () => kickUserOutOfRoom({ userId: props.userId }),
   });
@@ -113,12 +113,12 @@ const handleAction = async (action: { actionFn: () => Promise<void> }) => {
   try {
     await action.actionFn();
     TUIToast.success({
-      message: t('Operation successful'),
+      message: t('LiveAudienceList.Operation successful'),
     });
   } catch (error) {
     console.error('[UserActionMenu] action failed:', error);
     TUIToast.error({
-      message: t('Operation failed'),
+      message: t('LiveAudienceList.Operation failed'),
     });
   }
   emit('close');

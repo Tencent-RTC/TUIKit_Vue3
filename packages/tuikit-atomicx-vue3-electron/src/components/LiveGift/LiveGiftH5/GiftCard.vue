@@ -1,5 +1,5 @@
 <template>
-  <div class="gift-card-container">
+  <div class="gift-card-container" :style="containerStyle">
     <div class="gift-card-content">
       <!-- User avatar -->
       <div class="user-avatar">
@@ -8,8 +8,8 @@
 
       <!-- Gift info -->
       <div class="gift-info">
-        <div class="user-name">{{ displayName }}</div>
-        <div class="gift-action">
+        <div class="user-name" :style="nameStyle">{{ displayName }}</div>
+        <div class="gift-action" :style="actionStyle">
           {{ t("LiveGift.Send") }} {{ giftInfo.name }} x {{
             giftCount
           }}
@@ -38,7 +38,7 @@ interface GiftCardProps {
 
 const props = defineProps<GiftCardProps>();
 
-const { t } = useUIKit();
+const { t, theme } = useUIKit();
 const { loginUserInfo } = useLoginState();
 
 const DEFAULT_AVATAR_URL = "https://qcloudimg.tencent-cloud.cn/raw/7e7e51d4692c95e965538d7f65e0faf1.jpg";
@@ -48,6 +48,33 @@ const displayName = computed(() => {
   const isMe = props.sender.userId === loginUserInfo.value?.userId;
   return isMe ? t("LiveGift.Me") : (props.sender.userName || props.sender.userId);
 });
+
+// Theme-aware card styling driven by UIKit's reactive theme ref (no CSS
+// selectors). Dark: translucent dark pill + white text (floats over video).
+// Light: light pill + dark text so the card is legible on a light background.
+const isDark = computed(() => theme.value !== 'light');
+
+const containerStyle = computed<Record<string, string>>(() =>
+  isDark.value
+    ? { background: 'rgba(0, 0, 0, 0.55)' }
+    : {
+        background: 'rgba(255, 255, 255, 0.92)',
+        border: '1px solid rgba(0, 0, 0, 0.08)',
+        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+      },
+);
+
+const nameStyle = computed<Record<string, string>>(() =>
+  isDark.value
+    ? { color: '#FFFFFF' }
+    : { color: 'var(--text-color-primary)' },
+);
+
+const actionStyle = computed<Record<string, string>>(() =>
+  isDark.value
+    ? { color: 'rgba(255, 255, 255, 0.85)' }
+    : { color: 'var(--text-color-secondary)' },
+);
 </script>
 
 <style scoped lang="scss">
@@ -58,7 +85,6 @@ const displayName = computed(() => {
   height: 40px;
   padding: 4px;
   border-radius: 40px;
-  background: var(--uikit-color-black-6);
   user-select: none;
 
   .gift-card-content {
@@ -95,7 +121,6 @@ const displayName = computed(() => {
         white-space: nowrap;
         font-size: 12px;
         font-weight: 500;
-        color: var(--text-color-primary);
       }
 
       .gift-action {
@@ -103,7 +128,6 @@ const displayName = computed(() => {
         text-overflow: ellipsis;
         white-space: nowrap;
         font-size: 10px;
-        color: var(--text-color-secondary);
       }
     }
 

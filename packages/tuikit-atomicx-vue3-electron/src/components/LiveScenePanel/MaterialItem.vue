@@ -155,13 +155,13 @@ const getMaterialControls = (mediaSourceType: TRTCMediaSourceType) => {
   const commonControls: MaterialControlItem[] = [
     {
       key: 'rename',
-      label: t('Rename'),
+      label: t('LiveScenePanel.Rename'),
       icon: IconEdit,
       onClick: renameMaterial,
     },
     {
       key: 'delete',
-      label: t('Delete'),
+      label: t('LiveScenePanel.Delete'),
       icon: IconDelIcon,
       onClick: handleDeleteMaterial,
       dangerous: true,
@@ -171,7 +171,7 @@ const getMaterialControls = (mediaSourceType: TRTCMediaSourceType) => {
   const cameraControls = [
     {
       key: 'setting',
-      label: t('Settings'),
+      label: t('LiveScenePanel.Settings'),
       icon: IconSetting,
       onClick: handleCameraSetting,
     },
@@ -181,7 +181,7 @@ const getMaterialControls = (mediaSourceType: TRTCMediaSourceType) => {
   const localVideoControls = [
     {
       key: 'setting',
-      label: t('Settings'),
+      label: t('LiveScenePanel.Settings'),
       icon: IconSetting,
       onClick: handleLocalVideoSetting,
     },
@@ -191,7 +191,7 @@ const getMaterialControls = (mediaSourceType: TRTCMediaSourceType) => {
   const onlineVideoControls = [
     {
       key: 'setting',
-      label: t('Settings'),
+      label: t('LiveScenePanel.Settings'),
       icon: IconSetting,
       onClick: handleOnlineVideoSetting,
     },
