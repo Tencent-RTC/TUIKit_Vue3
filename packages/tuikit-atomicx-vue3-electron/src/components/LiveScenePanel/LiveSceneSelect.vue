@@ -1,7 +1,7 @@
 <template>
   <div class="live-scene-placeholder" v-if="displayMode === 'panel'">
     <div class="live-scene-placeholder-content">
-      <span class="placeholder-tips">{{ t('We support you to add rich sources') }}</span>
+      <span class="placeholder-tips">{{ t('LiveScenePanel.We support you to add rich sources') }}</span>
       <div class="add-material-list">
         <div
           class="add-material-item"
@@ -22,7 +22,7 @@
   >
     <div class="add-material-button" @click.stop="handleToggleDropdown">
       <svg-icon :icon="AddIcon" class="icon-container" />
-      <span>{{ t('Add') }}</span>
+      <span>{{ t('LiveScenePanel.Add') }}</span>
     </div>
     <transition name="dropdown">
       <div class="add-material-list" v-show="isDropdownVisible">
@@ -65,11 +65,11 @@ type SceneMenuSyncDetail = {
 const SCENE_MENU_SYNC_EVENT = 'live-scene-panel:menu-sync';
 
 const defaultMaterialList = computed(() => [
-  { icon: CameraIcon, title: t('Add Camera'), type: TRTCMediaSourceType.kCamera },
-  { icon: ScreenIcon, title: t('Add Screen Share'), type: TRTCMediaSourceType.kScreen },
-  { icon: ImageIcon, title: t('Add Image'), type: TRTCMediaSourceType.kImage },
-  { icon: VideoIcon, title: t('Add Online Video'), type: TRTCMediaSourceType.kOnlineVideo },
-  { icon: VideoIcon, title: t('Add Local Video'), type: TRTCMediaSourceType.kVideoFile },
+  { icon: CameraIcon, title: t('LiveScenePanel.Add Camera'), type: TRTCMediaSourceType.kCamera },
+  { icon: ScreenIcon, title: t('LiveScenePanel.Add Screen Share'), type: TRTCMediaSourceType.kScreen },
+  { icon: ImageIcon, title: t('LiveScenePanel.Add Image'), type: TRTCMediaSourceType.kImage },
+  { icon: VideoIcon, title: t('LiveScenePanel.Add Online Video'), type: TRTCMediaSourceType.kOnlineVideo },
+  { icon: VideoIcon, title: t('LiveScenePanel.Add Local Video'), type: TRTCMediaSourceType.kVideoFile },
 ]);
 
 const isDropdownVisible = ref(false);

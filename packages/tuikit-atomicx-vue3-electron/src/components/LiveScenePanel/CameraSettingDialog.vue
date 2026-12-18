@@ -13,13 +13,13 @@
   >
     <div class="basic-setting">
       <div class="item-setting">
-        <span class="title">{{ t('Camera') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Camera') }}</span>
         <TUISelect class="camera-select" v-model="currentCameraId" @change="handleCameraChange">
           <TUIOption v-for="item in cameraList" :key="item.deviceId" :value="item.deviceId" :label="item.deviceName" />
         </TUISelect>
       </div>
       <div class="item-setting">
-        <span class="title">{{ t('Resolution') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Resolution') }}</span>
         <TUISelect class="resolution-select" v-model="currentResolution">
           <TUIOption v-for="item in videoResolutionList" :key="item.value" :value="item.value" :label="item.label" />
         </TUISelect>
@@ -53,13 +53,13 @@ const props = defineProps<{
 const emits = defineEmits(['addCameraMaterial', 'updateCameraMaterial', 'close']);
 
 const title = computed(() => {
-  return props.mediaSource ? t('Update Camera') : t('Add Camera');
+  return props.mediaSource ? t('LiveScenePanel.Update Camera') : t('LiveScenePanel.Add Camera');
 });
 
 const confirmText = computed(() => {
-  return props.mediaSource ? t('Update Camera') : t('Add Camera');
+  return props.mediaSource ? t('LiveScenePanel.Update Camera') : t('LiveScenePanel.Add Camera');
 });
-const cancelText = t('Cancel');
+const cancelText = t('LiveScenePanel.Cancel');
 
 const currentCameraId = ref(props.mediaSource?.sourceId || cameraList.value[0]?.deviceId);
 const currentResolution = ref('');
