@@ -1,9 +1,9 @@
 <template>
   <TUIDialog
     :visible="true"
-    :title="t('Rename')"
-    :confirmText="t('Save as new name')"
-    :cancelText="t('Cancel')"
+    :title="t('LiveScenePanel.Rename')"
+    :confirmText="t('LiveScenePanel.Save as new name')"
+    :cancelText="t('LiveScenePanel.Cancel')"
     @confirm="handleRename"
     @close="closeMaterialRenameDialog"
     @cancel="closeMaterialRenameDialog"

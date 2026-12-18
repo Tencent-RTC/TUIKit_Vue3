@@ -256,7 +256,7 @@ function addImageMaterial() {
       const imageSourceInfo = {
         sourceId: filePath,
         sourceType: TRTCMediaSourceType.kImage,
-        name: file.name || t('Image'),
+        name: file.name || t('LiveScenePanel.Image'),
         rect: {
           left: 0,
           top: 0,
@@ -283,7 +283,7 @@ function addImageMaterial() {
       URL.revokeObjectURL(url);
       TUIToast({
         type: TOAST_TYPE.ERROR,
-        message: t('Failed to load image'),
+        message: t('LiveScenePanel.Failed to load image'),
       });
     };
   }, { once: true });
@@ -384,7 +384,7 @@ async function addLocalVideoMaterial({ filePath, fileName, playoutVolume }: { fi
   const videoSourceInfo = {
     sourceId: filePath,
     sourceType: TRTCMediaSourceType.kVideoFile,
-    name: fileName || t('Video'),
+    name: fileName || t('LiveScenePanel.Video'),
     rect: { ...DEFAULT_VIDEO_RECT },
     zOrder: 1,
     localVideo: { playoutVolume },

@@ -3,7 +3,7 @@
     :visible="true"
     width="600px"
     :confirmText="confirmText"
-    :cancelText="t('Cancel')"
+    :cancelText="t('LiveScenePanel.Cancel')"
     @close="handleClose"
     @cancel="handleClose"
     @confirm="handleConfirm"
@@ -13,19 +13,19 @@
   >
     <div class="online-video-setting">
       <div class="item-setting">
-        <span class="title">{{ t('Online Video URL') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Online Video URL') }}</span>
         <input
           class="url-input"
           type="text"
           v-model="videoUrl"
-          :placeholder="t('Example: rtmp://... or https://...xxx.mp4')"
+          :placeholder="t('LiveScenePanel.Example: rtmp://... or https://...xxx.mp4')"
         />
       </div>
       <div class="item-setting">
-        <span class="title">{{ t('Video Settings') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Video Settings') }}</span>
         <div class="setting-group">
           <div class="setting-row">
-            <span class="label">{{ t('Volume') }}</span>
+            <span class="label">{{ t('LiveScenePanel.Volume') }}</span>
             <div class="slider-row">
               <TUISlider
                 v-model="playoutVolume"
@@ -37,7 +37,7 @@
             </div>
           </div>
           <div class="setting-row">
-            <span class="label">{{ t('Network Cache') }}</span>
+            <span class="label">{{ t('LiveScenePanel.Network Cache') }}</span>
             <div class="slider-row">
               <TUISlider
                 v-model="networkCacheSizeKB"
@@ -73,8 +73,8 @@ const emits = defineEmits<{
 
 const isEditMode = computed(() => !!props.mediaSource);
 
-const title = computed(() => isEditMode.value ? t('Online Video Settings') : t('Add Online Video'));
-const confirmText = computed(() => isEditMode.value ? t('Update') : t('Add Online Video'));
+const title = computed(() => isEditMode.value ? t('LiveScenePanel.Online Video Settings') : t('LiveScenePanel.Add Online Video'));
+const confirmText = computed(() => isEditMode.value ? t('LiveScenePanel.Update') : t('LiveScenePanel.Add Online Video'));
 
 // NOTE: These refs intentionally capture props.mediaSource only at setup.
 // The parent (LiveScenePanel) mounts this dialog with `v-if`, so a fresh
@@ -168,7 +168,7 @@ function handleConfirm() {
   if (!isValidUrl(url)) {
     TUIToast({
       type: TOAST_TYPE.WARNING,
-      message: t('Supported formats: RTMP, HLS(.m3u8), FLV streams and HTTP/HTTPS online MOV, MP4, MKV files'),
+      message: t('LiveScenePanel.Supported formats: RTMP, HLS(.m3u8), FLV streams and HTTP/HTTPS online MOV, MP4, MKV files'),
     });
     return;
   }

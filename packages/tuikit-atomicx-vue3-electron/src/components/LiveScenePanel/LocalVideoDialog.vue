@@ -3,7 +3,7 @@
     :visible="true"
     width="600px"
     :confirmText="confirmText"
-    :cancelText="t('Cancel')"
+    :cancelText="t('LiveScenePanel.Cancel')"
     @close="handleClose"
     @cancel="handleClose"
     @confirm="handleConfirm"
@@ -13,20 +13,20 @@
   >
     <div class="local-video-setting">
       <div class="item-setting">
-        <span class="title">{{ t('Video File') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Video File') }}</span>
         <div class="file-select-row">
           <input
             class="file-path-input"
             type="text"
             :value="filePath"
-            :placeholder="t('Please select a video file')"
+            :placeholder="t('LiveScenePanel.Please select a video file')"
             readonly
           />
-          <button class="browse-btn" @click="handleBrowse">{{ t('Browse') }}</button>
+          <button class="browse-btn" @click="handleBrowse">{{ t('LiveScenePanel.Browse') }}</button>
         </div>
       </div>
       <div class="item-setting">
-        <span class="title">{{ t('Volume') }}</span>
+        <span class="title">{{ t('LiveScenePanel.Volume') }}</span>
         <div class="volume-row">
           <TUISlider
             v-model="playoutVolume"
@@ -56,8 +56,8 @@ const emits = defineEmits(['addVideoMaterial', 'updateVideoMaterial', 'close']);
 
 const isEditMode = computed(() => !!props.mediaSource);
 
-const title = computed(() => isEditMode.value ? t('Local Video Settings') : t('Add Local Video'));
-const confirmText = computed(() => isEditMode.value ? t('Update') : t('Add Local Video'));
+const title = computed(() => isEditMode.value ? t('LiveScenePanel.Local Video Settings') : t('LiveScenePanel.Add Local Video'));
+const confirmText = computed(() => isEditMode.value ? t('LiveScenePanel.Update') : t('LiveScenePanel.Add Local Video'));
 
 // NOTE: These refs intentionally capture props.mediaSource only at setup.
 // The parent (LiveScenePanel) mounts this dialog with `v-if`, so a fresh
@@ -104,7 +104,7 @@ function handleBrowse() {
     if (!isValidVideoFile(file.name)) {
       TUIToast({
         type: TOAST_TYPE.WARNING,
-        message: t('Unsupported video format, please select MOV, MP4 or MKV file'),
+        message: t('LiveScenePanel.Unsupported video format, please select MOV, MP4 or MKV file'),
       });
       return;
     }

@@ -1,23 +1,10 @@
 import type { ComputedRef, Ref } from 'vue';
-import { TRTCVideoColorSpace, TRTCVideoColorRange } from 'trtc-electron-sdk';
 import { TRTCMediaSource, TUIVideoQuality } from '@tencentcloud/tuiroom-engine-electron';
-
 
 export type MediaSource = TRTCMediaSource & {
   name: string;
   width?: number;
   height?: number;
-  camera?: {
-    colorSpace?: TRTCVideoColorSpace;
-    colorRange?: TRTCVideoColorRange;
-  };
-  localVideo?: {
-    playoutVolume: number;
-  };
-  onlineVideo?: {
-    networkCacheSizeKB: number;
-    playoutVolume: number;
-  };
 };
 
 export interface IVideoMixerState {
